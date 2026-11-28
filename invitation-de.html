@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Running Cocktails | Deine Einladung</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgDark: '#0e0c10',
+                        cardDark: '#17141a',
+                        cardBorder: '#2a2530',
+                        accent: '#e0a370',
+                        accentMuted: '#a8724a',
+                        creamText: '#f3efea',
+                        subtleText: '#a39aa6',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html, body {
+            background-color: #0e0c10;
+            color: #f3efea;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 0.75rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2530;
+            border-radius: 3px;
+        }
+        .bar-card {
+            background-color: #17141a;
+            border: 1px solid #2a2530;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .accent-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e0a370 50%, transparent 100%);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-accent/30 selection:text-creamText px-4 sm:px-6">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-accent/5 rounded-full blur-[90px] sm:blur-[120px]"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 w-full max-w-2xl mx-auto pt-6 sm:pt-8 pb-4 flex justify-between items-center text-xs tracking-widest uppercase text-subtleText">
+        <span class="font-serif italic lowercase text-base text-accent">running cocktails</span>
+        <nav class="space-x-5 sm:space-x-6">
+            <a href="#itinerary" class="hover:text-creamText transition-colors">Ablauf</a>
+            <a href="#instructions" class="hover:text-creamText transition-colors">Hinweise</a>
+            <a href="invitation.html" class="text-accent hover:text-creamText transition-colors">EN</a>
+        </nav>
+    </header>
+
+    <main class="relative z-10 flex-grow w-full max-w-2xl mx-auto py-6 sm:py-8 space-y-12 sm:space-y-16">
+
+        <!-- Hero Title -->
+        <section class="text-center pt-4 sm:pt-8 pb-2 space-y-3">
+            <p class="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-accent">Persönliche Einladung</p>
+            <h1 id="heroGreeting" class="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-creamText">
+                Running Cocktails
+            </h1>
+            <p id="heroAssignment" class="hidden font-serif italic text-lg sm:text-xl text-accent"></p>
+            <p class="text-subtleText text-xs sm:text-sm font-light">Zwei Runden, neue Gesichter · 12. Dezember</p>
+        </section>
+
+        <!-- Email Lookup Box (Hidden automatically once loaded) -->
+        <section id="lookupSection" class="bar-card p-6 sm:p-8 rounded-2xl sm:rounded-3xl space-y-4 max-w-md mx-auto">
+            <div class="text-center space-y-1.5">
+                <h2 class="font-serif text-xl text-creamText">Deine Route ansehen</h2>
+                <p class="text-subtleText text-xs">Gib die Telefonnummer ein, mit der du dich angemeldet hast.</p>
+            </div>
+            <form onsubmit="handleLookup(event)" class="space-y-3">
+                <input type="tel" id="emailInput" required placeholder="+49 123 456789" class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                <button type="submit" id="lookupBtn" class="w-full bg-accent text-bgDark font-medium py-3 rounded-xl hover:bg-accent/90 active:scale-[0.98] transition-all text-sm tracking-wide">
+                    Einladung öffnen
+                </button>
+            </form>
+            <p id="lookupError" class="hidden text-center text-xs text-red-400 pt-1"></p>
+        </section>
+
+        <!-- Main Invitation Content (Revealed after lookup) -->
+        <div id="invitationContent" class="hidden space-y-12 sm:space-y-16">
+
+            <div class="accent-divider"></div>
+
+            <!-- ITINERARY SECTION -->
+            <section id="itinerary" class="space-y-6 sm:space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-normal text-creamText">Ablauf</h2>
+                    <p class="text-subtleText text-[10px] sm:text-xs tracking-wider uppercase">Dein Abend im Überblick</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- 19:30 Round 1 Card -->
+                    <div id="starterCard" class="bar-card p-5 sm:p-7 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cardBorder/50 border border-cardBorder flex items-center justify-center text-accent text-sm sm:text-base font-serif shrink-0">
+                                    19:30
+                                </div>
+                                <div>
+                                    <h3 class="text-creamText font-medium text-base sm:text-lg">Runde 1</h3>
+                                    <p id="starterSubtitle" class="text-subtleText text-xs">Wird geladen ...</p>
+                                </div>
+                            </div>
+                            <span id="starterBadge" class="text-[10px] sm:text-xs px-3 py-1 rounded-full border shrink-0"></span>
+                        </div>
+
+                        <div class="border-t border-cardBorder pt-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-location-dot text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Adresse</span>
+                                    <span id="starterAddressText" class="text-creamText font-medium"></span>
+                                </div>
+                            </div>
+
+                            <div id="starterExtraRow" class="flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-bell text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Klingel-Info</span>
+                                    <span id="starterExtraText" class="text-creamText"></span>
+                                </div>
+                            </div>
+
+                            <div id="starterHostingRow" class="hidden flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-utensils text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Deine Gäste</span>
+                                    <span id="starterGuestsText" class="text-creamText"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 20:45 Round 2 Card -->
+                    <div id="mainCard" class="bar-card p-5 sm:p-7 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cardBorder/50 border border-cardBorder flex items-center justify-center text-accent text-sm sm:text-base font-serif shrink-0">
+                                    20:45
+                                </div>
+                                <div>
+                                    <h3 class="text-creamText font-medium text-base sm:text-lg">Runde 2</h3>
+                                    <p id="mainSubtitle" class="text-subtleText text-xs">Wird geladen ...</p>
+                                </div>
+                            </div>
+                            <span id="mainBadge" class="text-[10px] sm:text-xs px-3 py-1 rounded-full border shrink-0"></span>
+                        </div>
+
+                        <div class="border-t border-cardBorder pt-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-location-dot text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Adresse</span>
+                                    <span id="mainAddressText" class="text-creamText font-medium"></span>
+                                </div>
+                            </div>
+
+                            <div id="mainExtraRow" class="flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-bell text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Klingel-Info</span>
+                                    <span id="mainExtraText" class="text-creamText"></span>
+                                </div>
+                            </div>
+
+                            <div id="mainHostingRow" class="hidden flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-utensils text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Deine Gäste</span>
+                                    <span id="mainGuestsText" class="text-creamText"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 22:00 After-Party Card -->
+                    <div class="bar-card p-5 sm:p-7 rounded-2xl space-y-4 border-accentMuted/40 bg-cardDark/90">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-sm sm:text-base font-serif shrink-0">
+                                    22:00
+                                </div>
+                                <div>
+                                    <h3 class="text-creamText font-medium text-base sm:text-lg">After-Party</h3>
+                                    <p class="text-subtleText text-xs">Alle sind zur After-Party eingeladen</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full shrink-0">
+                                Finale
+                            </span>
+                        </div>
+
+                        <div class="border-t border-cardBorder pt-3.5 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-champagne-glasses text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Ort</span>
+                                    <span class="text-creamText font-medium">Prager Str. 121</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="accent-divider"></div>
+
+            <!-- INSTRUCTIONS SECTION -->
+        <section id="instructions" class="space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-serif text-2xl sm:text-3xl font-normal text-creamText">Hinweise</h2>
+                <p class="text-subtleText text-[10px] sm:text-xs tracking-wider uppercase">Regeln &amp; Hinweise</p>
+            </div>
+        
+            <!-- Course-specific instructions -->
+            <div class="bar-card p-6 sm:p-8 rounded-2xl space-y-3">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">Deine Runde</h3>
+                <div id="course-instructions" class="text-subtleText text-sm leading-relaxed space-y-2"></div>
+            </div>
+
+            <!-- General instructions -->
+            <div class="bar-card p-6 sm:p-8 rounded-2xl space-y-3">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">Für alle</h3>
+                <div id="general-instructions" class="text-subtleText text-sm leading-relaxed space-y-2"></div>
+            </div>
+        
+            <!-- Secret mission (hidden until tapped) -->
+            <div id="secret-card" class="bar-card p-6 sm:p-8 rounded-2xl space-y-3 text-center">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">Geheime Mission</h3>
+                <button id="secret-toggle" type="button" onclick="toggleSecret()"
+                    class="text-[10px] sm:text-xs tracking-wider uppercase text-subtleText border border-subtleText/40 rounded-full px-4 py-2 hover:text-creamText hover:border-creamText transition-colors">
+                    Zum Aufdecken tippen
+                </button>
+                <div id="secret-mission" class="hidden text-subtleText text-sm leading-relaxed space-y-2"></div>
+            </div>
+        </section>
+
+        </div>
+
+    </main>
+
+    <footer class="relative z-10 py-8 text-center text-[11px] sm:text-xs text-subtleText border-t border-cardBorder mt-12 sm:mt-20">
+        <p class="font-serif italic text-accent mb-1">Running Cocktails</p>
+        <p>Prager Straße 121</p>
+    </footer>
+
+    <script>
+        const API_INVITATION_URL = "https://running-cocktails-1212.vercel.app/api/invitation";
+
+        async function loadInvitation(email) {
+            const lookupBtn = document.getElementById('lookupBtn');
+            const lookupError = document.getElementById('lookupError');
+            
+            lookupBtn.disabled = true;
+            lookupBtn.textContent = "Wird geladen ...";
+            lookupError.classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_INVITATION_URL}?phone=${encodeURIComponent(email)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Einladung konnte nicht geladen werden.");
+                }
+
+                renderInvitation(data);
+            } catch (err) {
+                lookupError.textContent = err.message;
+                lookupError.classList.remove('hidden');
+                lookupBtn.disabled = false;
+                lookupBtn.textContent = "Einladung öffnen";
+            }
+        }
+
+        function renderInvitation(data) {
+            // Update greeting
+            document.getElementById('heroGreeting').textContent = `Willkommen, ${data.firstName}`;
+
+            // Use the 'assigned' column directly from the sheet
+            const assignedCourse = (data.assignedRole || '').trim();
+            const heroAssignment = document.getElementById('heroAssignment');
+            if (assignedCourse) {
+                heroAssignment.textContent = assignedCourse === 'Finale' ? 'Kein Hosting für dich, du bringst die Party mit' : `Du hostest ${assignedCourse.replace('Round', 'Runde')}`;
+                heroAssignment.classList.remove('hidden');
+            }
+
+            let courseInstruction;
+            if (assignedCourse == "Finale") {
+                courseInstruction = "Du hast die Glückskarte gezogen: kein Hosting! Bring stattdessen bitte eine Flasche oder ein paar Zutaten (Mixer, Zitrusfrüchte, Eis, Snacks) für die Bar auf der After-Party mit. Bring sie einfach um 22:00 Uhr mit. Sei bitte ein guter Gast und komm zu beiden Runden pünktlich.";
+            } else if (assignedCourse == "Round 2") {
+                courseInstruction = "Du hostest Runde 2, den zweiten Schwung des Abends. Du musst Runde 1 etwas früher verlassen (gegen 20:15), um deine Bar aufzubauen. Bereite daher vorher so viel wie möglich vor: Zitrusfrüchte auspressen, Gläser kühlen, Sirup ansetzen. Bitte halte deinen Signature-Drink bereit, wenn deine Gäste um 20:45 Uhr ankommen. Gegen 21:40 Uhr schickst du alle langsam Richtung After-Party, damit wir um 22:00 Uhr gemeinsam ankommen.";
+            } else {
+                courseInstruction = "Du hast die Ehre, den Abend zu eröffnen. Bitte halte deinen Signature-Drink bereit, wenn deine Gäste um 19:30 Uhr ankommen (den Cocktail vorab in einer Karaffe anzusetzen spart viel Shaken!). Ich brauche deine Hilfe, damit alle im Zeitplan bleiben: Schick die Leute gegen 20:25 Uhr los, damit sie rechtzeitig in Runde 2 ankommen.";
+            }
+
+            const generalInstruction = "Jeder Host serviert einen Signature-Cocktail und eine alkoholfreie Version davon, dazu einen kleinen Snack. Bitte halte immer eine alkoholfreie Option bereit.\nLasst es ruhig angehen: Es sind zwei Runden und eine Party, kein Wettrennen ;)\nDresscode: festlich. Hässliche Weihnachtspullis sind herzlich willkommen.\n\nWenn das Gespräch mal stockt, ist We're Not Really Strangers nach wie vor ein toller Eisbrecher: https://munjoonteo.github.io/wnrs/\n\nWenn etwas unklar ist, schreib mir gerne eine Nachricht :)";
+            const secretMission = (data.secretMission || '').trim();
+
+            // Determine hosting vs guest status for Starter and Main
+            const role = (data.assignedRole || '').toLowerCase();
+            const starterLoc = data.starterLocation || '';
+            const mainLoc = data.mainLocation || '';
+
+            const isStarterHost = role.includes('round 1') || starterLoc.toLowerCase().includes('your home') || starterLoc.toLowerCase().includes('hosting');
+            const isMainHost = role.includes('round 2') || mainLoc.toLowerCase().includes('your home') || mainLoc.toLowerCase().includes('hosting');
+
+            // --- Populate Round 1 ---
+            const starterBadge = document.getElementById('starterBadge');
+            const starterSubtitle = document.getElementById('starterSubtitle');
+            const starterAddressText = document.getElementById('starterAddressText');
+            const starterExtraRow = document.getElementById('starterExtraRow');
+            const starterExtraText = document.getElementById('starterExtraText');
+            const starterHostingRow = document.getElementById('starterHostingRow');
+            const starterGuestsText = document.getElementById('starterGuestsText');
+
+            if (isStarterHost) {
+                document.getElementById('starterCard').classList.add('border-accentMuted/40');
+                starterBadge.textContent = "Du hostest";
+                starterBadge.className = "text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/30 px-3 py-1 rounded-full shrink-0";
+                starterSubtitle.textContent = "Mixe die Drinks für Runde 1 bei dir zu Hause";
+                starterAddressText.textContent = starterLoc || "Dein Zuhause";
+                starterExtraRow.classList.add('hidden');
+                
+                if (data.hosting) {
+                    starterHostingRow.classList.remove('hidden');
+                    starterGuestsText.textContent = data.hosting;
+                }
+            } else {
+                starterBadge.textContent = "Gast";
+                starterBadge.className = "text-[10px] sm:text-xs text-subtleText bg-bgDark border border-cardBorder px-3 py-1 rounded-full shrink-0";
+                starterSubtitle.textContent = "Genieße Runde 1 als Gast";
+                starterAddressText.textContent = starterLoc || "Folgt";
+
+                if (data.starterExtra) {
+                    starterExtraText.textContent = data.starterExtra;
+                } else {
+                    starterExtraRow.classList.add('hidden');
+                }
+            }
+
+            // --- Populate Round 2 ---
+            const mainBadge = document.getElementById('mainBadge');
+            const mainSubtitle = document.getElementById('mainSubtitle');
+            const mainAddressText = document.getElementById('mainAddressText');
+            const mainExtraRow = document.getElementById('mainExtraRow');
+            const mainExtraText = document.getElementById('mainExtraText');
+            const mainHostingRow = document.getElementById('mainHostingRow');
+            const mainGuestsText = document.getElementById('mainGuestsText');
+
+            if (isMainHost) {
+                document.getElementById('mainCard').classList.add('border-accentMuted/40');
+                mainBadge.textContent = "Du hostest";
+                mainBadge.className = "text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/30 px-3 py-1 rounded-full shrink-0";
+                mainSubtitle.textContent = "Mixe die Drinks für Runde 2 bei dir zu Hause";
+                mainAddressText.textContent = mainLoc || "Dein Zuhause";
+                mainExtraRow.classList.add('hidden');
+
+                if (data.hosting) {
+                    mainHostingRow.classList.remove('hidden');
+                    mainGuestsText.textContent = data.hosting;
+                }
+            } else {
+                mainBadge.textContent = "Gast";
+                mainBadge.className = "text-[10px] sm:text-xs text-subtleText bg-bgDark border border-cardBorder px-3 py-1 rounded-full shrink-0";
+                mainSubtitle.textContent = "Genieße Runde 2 als Gast";
+                mainAddressText.textContent = mainLoc || "Folgt";
+
+                if (data.mainExtra) {
+                    mainExtraText.textContent = data.mainExtra;
+                } else {
+                    mainExtraRow.classList.add('hidden');
+                }
+            }
+            renderInstructions(document.getElementById('general-instructions'), generalInstruction);
+            renderInstructions(document.getElementById('course-instructions'), courseInstruction);
+            renderInstructions(document.getElementById('secret-mission'), secretMission);
+
+            // Switch view from lookup form to invitation
+            document.getElementById('lookupSection').classList.add('hidden');
+            document.getElementById('invitationContent').classList.remove('hidden');
+        }
+
+        // Renders a string as a paragraph, or an array as a bulleted list
+        function handleLookup(event) {
+            event.preventDefault();
+            const email = document.getElementById('emailInput').value.trim();
+            if (email) {
+                loadInvitation(email);
+            }
+        }
+        function toggleSecret() {
+            const box = document.getElementById('secret-mission');
+            const btn = document.getElementById('secret-toggle');
+            const isHidden = box.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Zum Aufdecken tippen' : 'Verbergen';
+        }
+
+        function renderInstructions(el, data) {
+            if (!el || !data) return;
+            el.innerHTML = '';
+        
+            if (Array.isArray(data)) {
+                const ul = document.createElement('ul');
+                ul.className = 'text-left list-disc list-inside space-y-1.5';
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    ul.appendChild(li);
+                });
+                el.appendChild(ul);
+            } else {
+                const p = document.createElement('p');
+                p.className = 'whitespace-pre-line break-words text-left';
+        
+                // Escape HTML first so the text is safe, then turn URLs into links
+                const escaped = String(data)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+        
+                p.innerHTML = escaped.replace(
+                    /(https?:\/\/[^\s]+)/g,
+                    '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-creamText transition-colors">$1</a>'
+                );
+        
+                el.appendChild(p);
+            }
+        }
+        // Auto-load if ?email=... is present in the URL
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const emailParam = params.get('phone');
+            if (emailParam) {
+                document.getElementById('emailInput').value = emailParam;
+                loadInvitation(emailParam);
+            }
+        };
+    </script>
+</body>
+</html>

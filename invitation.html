@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Running Cocktails | Your Invitation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgDark: '#0e0c10',
+                        cardDark: '#17141a',
+                        cardBorder: '#2a2530',
+                        accent: '#e0a370',
+                        accentMuted: '#a8724a',
+                        creamText: '#f3efea',
+                        subtleText: '#a39aa6',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html, body {
+            background-color: #0e0c10;
+            color: #f3efea;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 0.75rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2530;
+            border-radius: 3px;
+        }
+        .bar-card {
+            background-color: #17141a;
+            border: 1px solid #2a2530;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .accent-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e0a370 50%, transparent 100%);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-accent/30 selection:text-creamText px-4 sm:px-6">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-accent/5 rounded-full blur-[90px] sm:blur-[120px]"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 w-full max-w-2xl mx-auto pt-6 sm:pt-8 pb-4 flex justify-between items-center text-xs tracking-widest uppercase text-subtleText">
+        <span class="font-serif italic lowercase text-base text-accent">running cocktails</span>
+        <nav class="space-x-5 sm:space-x-6">
+            <a href="#itinerary" class="hover:text-creamText transition-colors">Itinerary</a>
+            <a href="#instructions" class="hover:text-creamText transition-colors">Instructions</a>
+            <a href="invitation-de.html" class="text-accent hover:text-creamText transition-colors">DE</a>
+        </nav>
+    </header>
+
+    <main class="relative z-10 flex-grow w-full max-w-2xl mx-auto py-6 sm:py-8 space-y-12 sm:space-y-16">
+
+        <!-- Hero Title -->
+        <section class="text-center pt-4 sm:pt-8 pb-2 space-y-3">
+            <p class="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-accent">Personal Invitation</p>
+            <h1 id="heroGreeting" class="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-creamText">
+                Running Cocktails
+            </h1>
+            <p id="heroAssignment" class="hidden font-serif italic text-lg sm:text-xl text-accent"></p>
+            <p class="text-subtleText text-xs sm:text-sm font-light">Two Rounds, New Faces · December 12th</p>
+        </section>
+
+        <!-- Email Lookup Box (Hidden automatically once loaded) -->
+        <section id="lookupSection" class="bar-card p-6 sm:p-8 rounded-2xl sm:rounded-3xl space-y-4 max-w-md mx-auto">
+            <div class="text-center space-y-1.5">
+                <h2 class="font-serif text-xl text-creamText">View Your Route</h2>
+                <p class="text-subtleText text-xs">Enter the phone number you used to register.</p>
+            </div>
+            <form onsubmit="handleLookup(event)" class="space-y-3">
+                <input type="tel" id="emailInput" required placeholder="+49 123 456789" class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                <button type="submit" id="lookupBtn" class="w-full bg-accent text-bgDark font-medium py-3 rounded-xl hover:bg-accent/90 active:scale-[0.98] transition-all text-sm tracking-wide">
+                    Unlock Invitation
+                </button>
+            </form>
+            <p id="lookupError" class="hidden text-center text-xs text-red-400 pt-1"></p>
+        </section>
+
+        <!-- Main Invitation Content (Revealed after lookup) -->
+        <div id="invitationContent" class="hidden space-y-12 sm:space-y-16">
+
+            <div class="accent-divider"></div>
+
+            <!-- ITINERARY SECTION -->
+            <section id="itinerary" class="space-y-6 sm:space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-normal text-creamText">Itinerary</h2>
+                    <p class="text-subtleText text-[10px] sm:text-xs tracking-wider uppercase">Your Evening Schedule</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- 19:30 Round 1 Card -->
+                    <div id="starterCard" class="bar-card p-5 sm:p-7 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cardBorder/50 border border-cardBorder flex items-center justify-center text-accent text-sm sm:text-base font-serif shrink-0">
+                                    19:30
+                                </div>
+                                <div>
+                                    <h3 class="text-creamText font-medium text-base sm:text-lg">Round 1</h3>
+                                    <p id="starterSubtitle" class="text-subtleText text-xs">Loading...</p>
+                                </div>
+                            </div>
+                            <span id="starterBadge" class="text-[10px] sm:text-xs px-3 py-1 rounded-full border shrink-0"></span>
+                        </div>
+
+                        <div class="border-t border-cardBorder pt-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-location-dot text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Address</span>
+                                    <span id="starterAddressText" class="text-creamText font-medium"></span>
+                                </div>
+                            </div>
+
+                            <div id="starterExtraRow" class="flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-bell text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Doorbell Info</span>
+                                    <span id="starterExtraText" class="text-creamText"></span>
+                                </div>
+                            </div>
+
+                            <div id="starterHostingRow" class="hidden flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-utensils text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Your Guests</span>
+                                    <span id="starterGuestsText" class="text-creamText"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 20:45 Round 2 Card -->
+                    <div id="mainCard" class="bar-card p-5 sm:p-7 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cardBorder/50 border border-cardBorder flex items-center justify-center text-accent text-sm sm:text-base font-serif shrink-0">
+                                    20:45
+                                </div>
+                                <div>
+                                    <h3 class="text-creamText font-medium text-base sm:text-lg">Round 2</h3>
+                                    <p id="mainSubtitle" class="text-subtleText text-xs">Loading...</p>
+                                </div>
+                            </div>
+                            <span id="mainBadge" class="text-[10px] sm:text-xs px-3 py-1 rounded-full border shrink-0"></span>
+                        </div>
+
+                        <div class="border-t border-cardBorder pt-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-location-dot text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Address</span>
+                                    <span id="mainAddressText" class="text-creamText font-medium"></span>
+                                </div>
+                            </div>
+
+                            <div id="mainExtraRow" class="flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-bell text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Doorbell Info</span>
+                                    <span id="mainExtraText" class="text-creamText"></span>
+                                </div>
+                            </div>
+
+                            <div id="mainHostingRow" class="hidden flex items-start gap-2.5 pt-1">
+                                <i class="fa-solid fa-utensils text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Your Guests</span>
+                                    <span id="mainGuestsText" class="text-creamText"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 22:00 After-Party Card -->
+                    <div class="bar-card p-5 sm:p-7 rounded-2xl space-y-4 border-accentMuted/40 bg-cardDark/90">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-sm sm:text-base font-serif shrink-0">
+                                    22:00
+                                </div>
+                                <div>
+                                    <h3 class="text-creamText font-medium text-base sm:text-lg">After-Party</h3>
+                                    <p class="text-subtleText text-xs">Everyone is invited to the after-party</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full shrink-0">
+                                Finale
+                            </span>
+                        </div>
+
+                        <div class="border-t border-cardBorder pt-3.5 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-champagne-glasses text-accent mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="text-subtleText block text-[10px] uppercase tracking-wider">Venue</span>
+                                    <span class="text-creamText font-medium">Prager Str. 121</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="accent-divider"></div>
+
+            <!-- INSTRUCTIONS SECTION -->
+        <section id="instructions" class="space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-serif text-2xl sm:text-3xl font-normal text-creamText">Instructions</h2>
+                <p class="text-subtleText text-[10px] sm:text-xs tracking-wider uppercase">Guidelines & Notes</p>
+            </div>
+        
+            <!-- Course-specific instructions -->
+            <div class="bar-card p-6 sm:p-8 rounded-2xl space-y-3">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">Your Round</h3>
+                <div id="course-instructions" class="text-subtleText text-sm leading-relaxed space-y-2"></div>
+            </div>
+
+            <!-- General instructions -->
+            <div class="bar-card p-6 sm:p-8 rounded-2xl space-y-3">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">For Everyone</h3>
+                <div id="general-instructions" class="text-subtleText text-sm leading-relaxed space-y-2"></div>
+            </div>
+        
+            <!-- Secret mission (hidden until tapped) -->
+            <div id="secret-card" class="bar-card p-6 sm:p-8 rounded-2xl space-y-3 text-center">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">Secret Mission</h3>
+                <button id="secret-toggle" type="button" onclick="toggleSecret()"
+                    class="text-[10px] sm:text-xs tracking-wider uppercase text-subtleText border border-subtleText/40 rounded-full px-4 py-2 hover:text-creamText hover:border-creamText transition-colors">
+                    Tap to reveal
+                </button>
+                <div id="secret-mission" class="hidden text-subtleText text-sm leading-relaxed space-y-2"></div>
+            </div>
+        </section>
+
+        </div>
+
+    </main>
+
+    <footer class="relative z-10 py-8 text-center text-[11px] sm:text-xs text-subtleText border-t border-cardBorder mt-12 sm:mt-20">
+        <p class="font-serif italic text-accent mb-1">Running Cocktails</p>
+        <p>Prager Straße 121</p>
+    </footer>
+
+    <script>
+        const API_INVITATION_URL = "https://running-cocktails-1212.vercel.app/api/invitation";
+
+        async function loadInvitation(email) {
+            const lookupBtn = document.getElementById('lookupBtn');
+            const lookupError = document.getElementById('lookupError');
+            
+            lookupBtn.disabled = true;
+            lookupBtn.textContent = "Loading...";
+            lookupError.classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_INVITATION_URL}?phone=${encodeURIComponent(email)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Could not load invitation.");
+                }
+
+                renderInvitation(data);
+            } catch (err) {
+                lookupError.textContent = err.message;
+                lookupError.classList.remove('hidden');
+                lookupBtn.disabled = false;
+                lookupBtn.textContent = "Unlock Invitation";
+            }
+        }
+
+        function renderInvitation(data) {
+            // Update greeting
+            document.getElementById('heroGreeting').textContent = `Welcome, ${data.firstName}`;
+
+            // Use the 'assigned' column directly from the sheet
+            const assignedCourse = (data.assignedRole || '').trim();
+            const heroAssignment = document.getElementById('heroAssignment');
+            if (assignedCourse) {
+                heroAssignment.textContent = assignedCourse === 'Finale' ? 'No hosting for you, just bring the party' : `You are hosting ${assignedCourse}`;
+                heroAssignment.classList.remove('hidden');
+            }
+
+            let courseInstruction;
+            if (assignedCourse == "Finale") {
+                courseInstruction = "You drew the lucky card: no hosting! Instead, please bring a bottle or some ingredients (mixers, citrus, ice, snacks) for the after-party bar. Bring it along at 22:00. Please be a good guest and show up on time to both rounds.";
+            } else if (assignedCourse == "Round 2") {
+                courseInstruction = "You're hosting Round 2, the second wind of the night. You'll have to leave Round 1 a little early (around 20:15) to get your bar set up, so prep what you can beforehand: squeeze the citrus, chill the glasses, make the syrup. Please have your signature drink ready for 20:45 when your guests arrive. Around 21:40, start nudging everyone towards the after-party so we all arrive at 22:00.";
+            } else {
+                courseInstruction = "You get the honour of kicking off the night. Please have your signature drink ready for when your guests arrive at 19:30 (pre-batching your cocktail in a jug saves a lot of shaking!). I'll need your help to keep everyone on schedule: start sending people on their way at around 20:25 so they reach Round 2 on time.";
+            }
+
+            const generalInstruction = "Each host serves one signature cocktail and an alcohol-free version of it, plus a small snack. Some people chose mocktails when they signed up, so please always have a non-alcoholic option ready.\nPace yourselves: it's two rounds and a party, not a race ;)\nDress code: festive. Ugly Christmas sweaters are very welcome.\n\nIf you need help getting the conversation going, We're Not Really Strangers is still a great icebreaker: https://munjoonteo.github.io/wnrs/\n\nIf anything is unclear, feel free to shoot me a text :)";
+            const secretMission = (data.secretMission || '').trim();
+
+            // Determine hosting vs guest status for Starter and Main
+            const role = (data.assignedRole || '').toLowerCase();
+            const starterLoc = data.starterLocation || '';
+            const mainLoc = data.mainLocation || '';
+
+            const isStarterHost = role.includes('round 1') || starterLoc.toLowerCase().includes('your home') || starterLoc.toLowerCase().includes('hosting');
+            const isMainHost = role.includes('round 2') || mainLoc.toLowerCase().includes('your home') || mainLoc.toLowerCase().includes('hosting');
+
+            // --- Populate Round 1 ---
+            const starterBadge = document.getElementById('starterBadge');
+            const starterSubtitle = document.getElementById('starterSubtitle');
+            const starterAddressText = document.getElementById('starterAddressText');
+            const starterExtraRow = document.getElementById('starterExtraRow');
+            const starterExtraText = document.getElementById('starterExtraText');
+            const starterHostingRow = document.getElementById('starterHostingRow');
+            const starterGuestsText = document.getElementById('starterGuestsText');
+
+            if (isStarterHost) {
+                document.getElementById('starterCard').classList.add('border-accentMuted/40');
+                starterBadge.textContent = "You Are Hosting";
+                starterBadge.className = "text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/30 px-3 py-1 rounded-full shrink-0";
+                starterSubtitle.textContent = "Mix Round 1 drinks at your place";
+                starterAddressText.textContent = starterLoc || "Your Home";
+                starterExtraRow.classList.add('hidden');
+                
+                if (data.hosting) {
+                    starterHostingRow.classList.remove('hidden');
+                    starterGuestsText.textContent = data.hosting;
+                }
+            } else {
+                starterBadge.textContent = "Guest";
+                starterBadge.className = "text-[10px] sm:text-xs text-subtleText bg-bgDark border border-cardBorder px-3 py-1 rounded-full shrink-0";
+                starterSubtitle.textContent = "Enjoy Round 1 as a guest";
+                starterAddressText.textContent = starterLoc || "TBA";
+
+                if (data.starterExtra) {
+                    starterExtraText.textContent = data.starterExtra;
+                } else {
+                    starterExtraRow.classList.add('hidden');
+                }
+            }
+
+            // --- Populate Round 2 ---
+            const mainBadge = document.getElementById('mainBadge');
+            const mainSubtitle = document.getElementById('mainSubtitle');
+            const mainAddressText = document.getElementById('mainAddressText');
+            const mainExtraRow = document.getElementById('mainExtraRow');
+            const mainExtraText = document.getElementById('mainExtraText');
+            const mainHostingRow = document.getElementById('mainHostingRow');
+            const mainGuestsText = document.getElementById('mainGuestsText');
+
+            if (isMainHost) {
+                document.getElementById('mainCard').classList.add('border-accentMuted/40');
+                mainBadge.textContent = "You Are Hosting";
+                mainBadge.className = "text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/30 px-3 py-1 rounded-full shrink-0";
+                mainSubtitle.textContent = "Mix Round 2 drinks at your place";
+                mainAddressText.textContent = mainLoc || "Your Home";
+                mainExtraRow.classList.add('hidden');
+
+                if (data.hosting) {
+                    mainHostingRow.classList.remove('hidden');
+                    mainGuestsText.textContent = data.hosting;
+                }
+            } else {
+                mainBadge.textContent = "Guest";
+                mainBadge.className = "text-[10px] sm:text-xs text-subtleText bg-bgDark border border-cardBorder px-3 py-1 rounded-full shrink-0";
+                mainSubtitle.textContent = "Enjoy Round 2 as a guest";
+                mainAddressText.textContent = mainLoc || "TBA";
+
+                if (data.mainExtra) {
+                    mainExtraText.textContent = data.mainExtra;
+                } else {
+                    mainExtraRow.classList.add('hidden');
+                }
+            }
+            renderInstructions(document.getElementById('general-instructions'), generalInstruction);
+            renderInstructions(document.getElementById('course-instructions'), courseInstruction);
+            renderInstructions(document.getElementById('secret-mission'), secretMission);
+
+            // Switch view from lookup form to invitation
+            document.getElementById('lookupSection').classList.add('hidden');
+            document.getElementById('invitationContent').classList.remove('hidden');
+        }
+
+        // Renders a string as a paragraph, or an array as a bulleted list
+        function handleLookup(event) {
+            event.preventDefault();
+            const email = document.getElementById('emailInput').value.trim();
+            if (email) {
+                loadInvitation(email);
+            }
+        }
+        function toggleSecret() {
+            const box = document.getElementById('secret-mission');
+            const btn = document.getElementById('secret-toggle');
+            const isHidden = box.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Tap to reveal' : 'Hide';
+        }
+
+        function renderInstructions(el, data) {
+            if (!el || !data) return;
+            el.innerHTML = '';
+        
+            if (Array.isArray(data)) {
+                const ul = document.createElement('ul');
+                ul.className = 'text-left list-disc list-inside space-y-1.5';
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    ul.appendChild(li);
+                });
+                el.appendChild(ul);
+            } else {
+                const p = document.createElement('p');
+                p.className = 'whitespace-pre-line break-words text-left';
+        
+                // Escape HTML first so the text is safe, then turn URLs into links
+                const escaped = String(data)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+        
+                p.innerHTML = escaped.replace(
+                    /(https?:\/\/[^\s]+)/g,
+                    '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-creamText transition-colors">$1</a>'
+                );
+        
+                el.appendChild(p);
+            }
+        }
+        // Auto-load if ?email=... is present in the URL
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const emailParam = params.get('phone');
+            if (emailParam) {
+                document.getElementById('emailInput').value = emailParam;
+                loadInvitation(emailParam);
+            }
+        };
+    </script>
+</body>
+</html>

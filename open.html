@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Running Cocktails | December 12th</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgDark: '#0e0c10',
+                        cardDark: '#17141a',
+                        cardBorder: '#2a2530',
+                        accent: '#e0a370',
+                        accentMuted: '#a8724a',
+                        creamText: '#f3efea',
+                        subtleText: '#a39aa6',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html, body {
+            background-color: #0e0c10;
+            color: #f3efea;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, select, textarea {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border-radius: 0.75rem;
+        }
+        select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a39aa6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25em;
+            padding-right: 2.5rem !important;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0c10; }
+        ::-webkit-scrollbar-thumb { background: #2a2530; border-radius: 3px; }
+        .bar-card {
+            background-color: #17141a;
+            border: 1px solid #2a2530;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .accent-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e0a370 50%, transparent 100%);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-accent/30 selection:text-creamText px-4 sm:px-6">
+
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-accent/5 rounded-full blur-[90px] sm:blur-[120px]"></div>
+        <div class="absolute bottom-0 -right-40 w-[300px] h-[300px] bg-fuchsia-900/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <header class="relative z-30 w-full max-w-2xl mx-auto pt-6 sm:pt-8 pb-4 flex justify-between items-center text-xs tracking-widest uppercase text-subtleText">
+        <details class="relative group" id="eventMenu">
+            <summary class="list-none cursor-pointer select-none flex items-center gap-2 [&::-webkit-details-marker]:hidden" aria-label="Switch event">
+                <span class="font-serif italic lowercase text-base text-accent">running cocktails</span>
+                <i class="fa-solid fa-chevron-down text-[10px] text-subtleText group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="absolute left-0 top-full mt-2 w-64 z-50 bar-card bg-cardDark shadow-2xl rounded-xl p-1.5 normal-case tracking-normal text-sm">
+                <div class="px-3 py-2 rounded-lg bg-cardBorder flex items-center justify-between gap-2">
+                    <span class="text-creamText">Running Cocktails · December 12th</span>
+                    <span class="text-[10px] text-accent uppercase tracking-wider shrink-0">Current</span>
+                </div>
+                <a href="https://gmandl10.github.io/running-dinner-1118/closed.html" class="mt-1 px-3 py-2 rounded-lg hover:bg-cardBorder flex items-center justify-between gap-2 text-subtleText hover:text-creamText transition-colors">
+                    <span>Running Dinner · November 18th</span>
+                    <span class="text-[10px] uppercase tracking-wider shrink-0">Past event</span>
+                </a>
+            </div>
+        </details>
+        <nav class="space-x-4 sm:space-x-6">
+            <a href="#how-it-works" class="hover:text-creamText transition-colors">Concept</a>
+            <a href="#sign-up" class="hover:text-creamText transition-colors">Sign Up</a>
+            <a href="#participants" class="hover:text-creamText transition-colors">Guests</a>
+            <a href="open-de.html" class="text-accent hover:text-creamText transition-colors">DE</a>
+        </nav>
+    </header>
+
+    <main class="relative z-10 flex-grow w-full max-w-2xl mx-auto py-6 sm:py-8 space-y-12 sm:space-y-20">
+
+        <section class="text-center pt-6 sm:pt-12 pb-2 sm:pb-4 space-y-4">
+            <div class="text-accent text-2xl sm:text-3xl"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+            <h1 class="font-serif text-4xl sm:text-7xl font-normal tracking-tight text-creamText">
+                Running Cocktails
+            </h1>
+            <h2 class="font-serif sm:text-4xl text-base text-accent">
+               December 12th
+            </h2>
+        </section>
+
+        <div class="accent-divider"></div>
+
+        <section id="how-it-works" class="space-y-8 sm:space-y-10">
+            <div class="bar-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl text-center space-y-3 border-accentMuted/30 bg-gradient-to-b from-cardDark to-bgDark">
+                <h2 class="font-serif text-xl sm:text-3xl font-normal text-creamText">What is Running Cocktails?</h2>
+                <p class="text-subtleText text-xs sm:text-base leading-relaxed font-light max-w-xl mx-auto">
+                    We're running it back with a Running Cocktials. Instead of taking turns cooking, put your bartending skills to use and make your go to cocktail (or mocktail). This time well make the sign up in pairs so you and a friend are signing up to host and make drinks for 4 others. One group of guests will not host but be responsible for making cocktails at the after party.  Be prepared for instructions for secret missions and party games. Also if you have any cool ideas or are down to play a set at the after party, let me know!
+                </p>
+                <p class="text-subtleText text-xs sm:text-base leading-relaxed font-light max-w-xl mx-auto">
+                    Same spin as last time: groups are reshuffled between rounds, and I'll run the algorithm to assign rounds and keep the walking short. Bring your best recipe, meet new people, and maybe find your new favourite drink.
+                </p>
+            </div>
+
+            <div class="text-center space-y-2 pt-2 sm:pt-4">
+                <h3 class="font-serif text-lg sm:text-2xl font-normal text-creamText">The Schedule</h3>
+                <p class="text-subtleText text-[10px] sm:text-xs tracking-wider uppercase">Saturday, December 12th</p>
+            </div>
+
+            <div class="space-y-3 sm:space-y-4">
+                <div class="bar-card p-4 sm:p-6 rounded-2xl flex flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cardBorder/50 border border-cardBorder flex items-center justify-center text-accent text-sm sm:text-lg font-serif shrink-0">19:30</div>
+                        <div>
+                            <h4 class="text-creamText font-medium text-sm sm:text-base">Round 1</h4>
+                            <p class="text-subtleText text-[11px] sm:text-xs mt-0.5">Group of 6 (2 hosts + 4 guests)</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] sm:text-xs text-subtleText bg-bgDark px-2.5 py-1 rounded-full border border-cardBorder shrink-0">Host Home 1</span>
+                </div>
+
+                <div class="bar-card p-4 sm:p-6 rounded-2xl flex flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cardBorder/50 border border-cardBorder flex items-center justify-center text-accent text-sm sm:text-lg font-serif shrink-0">20:45</div>
+                        <div>
+                            <h4 class="text-creamText font-medium text-sm sm:text-base">Round 2</h4>
+                            <p class="text-subtleText text-[11px] sm:text-xs mt-0.5">Reshuffled group of 6 new faces at different hosts</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] sm:text-xs text-subtleText bg-bgDark px-2.5 py-1 rounded-full border border-cardBorder shrink-0">Host Home 2</span>
+                </div>
+
+                <div class="bar-card p-4 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-accentMuted/40 bg-cardDark/90">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-sm sm:text-lg font-serif shrink-0">22:00</div>
+                        <div>
+                            <h4 class="text-creamText font-medium text-sm sm:text-base">After-Party</h4>
+                            <p class="text-subtleText text-[11px] sm:text-xs mt-0.5">Everyone is invited to the after-party</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] sm:text-xs text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full">Prager Str. 121</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="accent-divider"></div>
+
+        <section id="sign-up" class="space-y-6 sm:space-y-8">
+            <div class="text-center space-y-3">
+                <h2 class="font-serif text-xl sm:text-3xl font-normal text-creamText">Sign Up</h2>
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cardDark border border-cardBorder text-[11px] sm:text-xs text-subtleText">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                        <span>Sign-up Deadline: December 8th</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs text-subtleText bg-cardDark border border-cardBorder px-3.5 py-1.5 rounded-full">
+                        <span id="spotCounterText" class="text-accent font-medium">Loading spots...</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="signupForm" onsubmit="handleFormSubmit(event)" class="bar-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-[10px] sm:text-xs text-subtleText uppercase tracking-wider block">Your Name *</label>
+                        <input type="text" id="firstName" required placeholder="Your name" class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] sm:text-xs text-subtleText uppercase tracking-wider block">Teammate Name *</label>
+                        <input type="text" id="teammateName" required placeholder="Teammate's name" class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-[10px] sm:text-xs text-subtleText uppercase tracking-wider block">Your Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="+49 123 456789" class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] sm:text-xs text-subtleText uppercase tracking-wider block">Teammate Phone Number *</label>
+                        <input type="tel" id="teammatePhone" required placeholder="+49 123 456789" class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[10px] sm:text-xs text-subtleText uppercase tracking-wider block">Address *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="street" required placeholder="Street" class="sm:col-span-2 bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                        <input type="text" id="houseNo" required placeholder="House No. / Floor" class="bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[10px] sm:text-xs text-subtleText uppercase tracking-wider block">Hosting Preference *</label>
+                    <select id="coursePref" required class="w-full bg-bgDark border border-cardBorder rounded-xl px-4 py-3 text-creamText focus:outline-none focus:border-accent transition-colors">
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="Round 1">I can host Round 1 (19:30)</option>
+                        <option value="Round 2">I can host Round 2 (20:45)</option>
+                        <option value="Guest only">Guest only (bring cocktails to the after-party)</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-accent text-bgDark font-medium py-3.5 rounded-xl hover:bg-accent/90 active:scale-[0.98] transition-all duration-200 text-sm tracking-wide mt-2">
+                    Complete Registration
+                </button>
+            </form>
+
+            <div id="successBox" class="hidden bar-card p-6 rounded-2xl sm:rounded-3xl border-accent/40 text-center space-y-3">
+                <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center mx-auto text-lg">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-serif text-xl text-creamText">Spot Reserved. Cheers!</h3>
+                <p class="text-subtleText text-xs leading-relaxed max-w-sm mx-auto">
+                    Thanks for signing up. Your first name is now on the guest list. Your route will be shared before December 11th.
+                </p>
+            </div>
+        </section>
+
+        <div class="accent-divider"></div>
+
+        <section id="participants" class="space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-serif text-xl sm:text-3xl font-normal text-creamText">Guest List</h2>
+                <p class="text-subtleText text-[10px] sm:text-xs tracking-wider uppercase">Registered Participants</p>
+            </div>
+
+            <div id="participantGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
+        </section>
+
+    </main>
+
+    <footer class="relative z-10 py-8 text-center text-[11px] sm:text-xs text-subtleText border-t border-cardBorder mt-12 sm:mt-20">
+        <p class="font-serif italic text-accent mb-1">Running Cocktails</p>
+        <p>Prager Straße 121 • Sign-up Deadline: December 9th</p>
+    </footer>
+
+    <script>
+        const API_BASE = "https://running-cocktails-1212.vercel.app/api";
+        const API_GUESTS_URL = `${API_BASE}/guests`;
+        const API_SUBMIT_URL = `${API_BASE}/submit`;
+        const MAX_CAPACITY = 30;
+
+        async function fetchParticipants() {
+            try {
+                const response = await fetch(API_GUESTS_URL);
+                if (!response.ok) throw new Error("Failed to fetch guest list");
+                const data = await response.json();
+                renderUI(data);
+            } catch (err) {
+                console.error("Error loading participants:", err);
+                document.getElementById('spotCounterText').textContent = "Unable to load spots";
+            }
+        }
+
+        function renderUI(participants) {
+            const grid = document.getElementById('participantGrid');
+            const counterText = document.getElementById('spotCounterText');
+            const count = participants.length;
+
+            counterText.textContent = `${count} of ${MAX_CAPACITY} spots filled`;
+            grid.innerHTML = '';
+
+            participants.forEach(p => {
+                const name = p.firstName || "Guest";
+                const card = document.createElement('div');
+                card.className = 'bar-card px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl text-center text-creamText text-xs sm:text-sm border border-cardBorder flex items-center justify-center gap-2';
+                card.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span><span class="truncate">${escapeHtml(name)}</span>`;
+                grid.appendChild(card);
+            });
+
+            if (count >= MAX_CAPACITY) {
+                const btn = document.getElementById('submitBtn');
+                btn.disabled = true;
+                btn.textContent = `All ${MAX_CAPACITY} Spots Filled`;
+                btn.className = 'w-full bg-cardBorder text-subtleText font-medium py-3.5 rounded-xl cursor-not-allowed text-sm tracking-wide mt-4';
+            }
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const firstName = document.getElementById('firstName').value.trim();
+            if (!firstName) return;
+
+            const payload = {
+                firstName: firstName,
+                teammateName: document.getElementById('teammateName').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                teammatePhone: document.getElementById('teammatePhone').value.trim(),
+                street: document.getElementById('street').value.trim(),
+                houseNo: document.getElementById('houseNo').value.trim(),
+                coursePref: document.getElementById('coursePref').value
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const response = await fetch(API_SUBMIT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    document.getElementById('signupForm').classList.add('hidden');
+                    document.getElementById('successBox').classList.remove('hidden');
+                    await fetchParticipants();
+                } else {
+                    const errData = await response.json();
+                    throw new Error(errData.error || 'Submission failed');
+                }
+            } catch (err) {
+                console.error("Submission Error:", err);
+                alert('Error: ' + err.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Complete Registration';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        window.onload = fetchParticipants;
+    </script>
+    <script>
+        document.addEventListener('click', function (e) {
+            const m = document.getElementById('eventMenu');
+            if (m && m.open && !m.contains(e.target)) m.open = false;
+        });
+    </script>
+</body>
+</html>
