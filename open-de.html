@@ -286,7 +286,8 @@
             grid.innerHTML = '';
 
             participants.forEach(p => {
-                const name = p.firstName || "Gast";
+                const first = p.firstName || "Gast";
+                const name = p.teammateName ? `${first} & ${p.teammateName}` : first;
                 const card = document.createElement('div');
                 card.className = 'bar-card px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl text-center text-creamText text-xs sm:text-sm border border-cardBorder flex items-center justify-center gap-2';
                 card.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span><span class="truncate">${escapeHtml(name)}</span>`;

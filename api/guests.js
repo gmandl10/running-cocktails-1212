@@ -23,9 +23,11 @@ export default async function handler(req, res) {
     
     const fullData = await response.json();
 
-    // Privacy filter: return only first names to client
+    // Privacy filter: return only first names (participant + teammate) to client
+    const firstWord = (v) => String(v || "").trim().split(/\s+/)[0] || "";
     const safeGuests = fullData.map(p => ({
-      firstName: p.firstName || "Guest"
+      firstName: p.firstName || "Guest",
+      teammateName: firstWord(p.teammateName)
     }));
 
     return res.status(200).json(safeGuests);
