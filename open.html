@@ -77,10 +77,10 @@
         <div class="absolute bottom-0 -right-40 w-[300px] h-[300px] bg-fuchsia-900/10 rounded-full blur-[100px]"></div>
     </div>
 
-    <header class="relative z-30 w-full max-w-2xl mx-auto pt-6 sm:pt-8 pb-4 flex justify-between items-center text-xs tracking-widest uppercase text-subtleText">
-        <details class="relative group" id="eventMenu">
+    <header class="relative z-30 w-full max-w-2xl mx-auto pt-6 sm:pt-8 pb-4 flex justify-between items-center gap-3 text-[10px] sm:text-xs tracking-wider sm:tracking-widest uppercase text-subtleText">
+        <details class="relative group shrink-0" id="eventMenu">
             <summary class="list-none cursor-pointer select-none flex items-center gap-2 [&::-webkit-details-marker]:hidden" aria-label="Switch event">
-                <span class="font-serif italic lowercase text-base text-accent">running cocktails</span>
+                <span class="font-serif italic lowercase text-sm sm:text-base text-accent whitespace-nowrap shrink-0">running cocktails</span>
                 <i class="fa-solid fa-chevron-down text-[10px] text-subtleText group-open:rotate-180 transition-transform"></i>
             </summary>
             <div class="absolute left-0 top-full mt-2 w-64 z-50 bar-card bg-cardDark shadow-2xl rounded-xl p-1.5 normal-case tracking-normal text-sm">
@@ -94,7 +94,7 @@
                 </a>
             </div>
         </details>
-        <nav class="space-x-4 sm:space-x-6">
+        <nav class="flex items-center gap-3 sm:gap-6 whitespace-nowrap">
             <a href="#how-it-works" class="hover:text-creamText transition-colors">Concept</a>
             <a href="#sign-up" class="hover:text-creamText transition-colors">Sign Up</a>
             <a href="#participants" class="hover:text-creamText transition-colors">Guests</a>
