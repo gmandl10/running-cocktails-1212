@@ -223,9 +223,8 @@
             const grid = document.getElementById('participantGrid');
             document.getElementById('spotCounterText').textContent = `${participants.length} Guests Registered`;
             grid.innerHTML = '';
-            participants.forEach(p => {
-                const first = p.firstName || "Guest";
-                const name = p.teammateName ? `${first} & ${p.teammateName}` : first;
+            // One card per person: participant and teammate shown separately
+            participants.flatMap(p => [p.firstName || "Guest", p.teammateName].filter(Boolean)).forEach(name => {
                 const card = document.createElement('div');
                 card.className = 'bar-card px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl text-center text-creamText text-xs sm:text-sm border border-cardBorder flex items-center justify-center gap-2';
                 card.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span><span class="truncate">${escapeHtml(name)}</span>`;
