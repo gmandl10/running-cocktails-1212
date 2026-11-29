@@ -1,3 +1,5 @@
+import { appendRow } from './_sheets.js';
+
 export default async function handler(req, res) {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -12,45 +14,31 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const SHEETDB_URL = process.env.SHEETDB_URL;
-  if (!SHEETDB_URL) {
-    return res.status(500).json({ error: 'SHEETDB_URL environment variable is missing on Vercel' });
-  }
-
   try {
-    const { firstName, teammateName, phone, teammatePhone, street, houseNo, coursePref } = req.body;
+    // Trim and length-limit every field so the sheet can't be filled with junk
+    const clean = (v, max = 100) => String(v ?? '').trim().slice(0, max);
+    const body = req.body || {};
+    const firstName = clean(body.firstName);
+    const phone = clean(body.phone, 30);
 
     if (!firstName || !phone) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    const payload = {
+    await appendRow({
       firstName,
-      teammateName,
+      teammateName: clean(body.teammateName),
       phone,
-      teammatePhone,
-      street,
-      houseNo,
-      coursePref,
-      timestamp: new Date().toLocaleString()
-    };
-
-    const response = await fetch(SHEETDB_URL, {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
+      teammatePhone: clean(body.teammatePhone, 30),
+      street: clean(body.street),
+      houseNo: clean(body.houseNo, 20),
+      coursePref: clean(body.coursePref, 50),
+      timestamp: new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
     });
 
-    if (response.ok || response.status === 201) {
-      return res.status(200).json({ success: true, message: 'Registration saved' });
-    } else {
-      const errorText = await response.text();
-      return res.status(500).json({ error: 'SheetDB forwarding failed', details: errorText });
-    }
+    return res.status(200).json({ success: true, message: 'Registration saved' });
   } catch (err) {
-    return res.status(500).json({ error: err.message });
+    console.error(err);
+    return res.status(500).json({ error: 'Registration could not be saved' });
   }
 }

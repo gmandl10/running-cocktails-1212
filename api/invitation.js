@@ -1,3 +1,5 @@
+import { getRows } from './_sheets.js';
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -16,11 +18,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Phone parameter is required' });
   }
 
-  const SHEETDB_URL = process.env.SHEETDB_URL;
-  if (!SHEETDB_URL) {
-    return res.status(500).json({ error: 'SHEETDB_URL environment variable missing' });
-  }
-
   // Compare phone numbers by digits only, so "+49 123 456789" matches "0123 456789"
   const normalize = (v) => String(v || '').replace(/\D/g, '').replace(/^00/, '');
   const samePhone = (a, b) => {
@@ -30,16 +27,16 @@ export default async function handler(req, res) {
   };
 
   try {
-    const response = await fetch(SHEETDB_URL);
-    if (!response.ok) throw new Error('Failed to query database');
-
-    const allRows = await response.json();
+    const allRows = await getRows();
     const rows = allRows.filter((r) => samePhone(r.phone, phone));
     if (rows.length === 0) {
       return res.status(404).json({ error: 'No registration found for this phone number.' });
     }
 
     const p = rows[0];
+
+    // Cache per phone number on Vercel's CDN for 60s so repeated reloads don't hit Google Sheets
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
 
     // Return only the fields needed for this participant's invitation
     return res.status(200).json({
@@ -53,6 +50,7 @@ export default async function handler(req, res) {
       secretMission: p.secretMission || ''
     });
   } catch (err) {
-    return res.status(500).json({ error: err.message });
+    console.error(err);
+    return res.status(500).json({ error: 'Could not load invitation' });
   }
 }
