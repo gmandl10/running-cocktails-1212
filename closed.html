@@ -221,7 +221,7 @@
 
         function renderUI(participants) {
             const grid = document.getElementById('participantGrid');
-            document.getElementById('spotCounterText').textContent = `${participants.length} Guests Registered`;
+            document.getElementById('spotCounterText').textContent = `${participants.length * 2} Guests Registered`;
             grid.innerHTML = '';
             // One card per person: participant and teammate shown separately
             participants.flatMap(p => [p.firstName || "Guest", p.teammateName].filter(Boolean)).forEach(name => {

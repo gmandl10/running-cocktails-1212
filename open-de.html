@@ -263,7 +263,7 @@
         const API_BASE = "https://running-cocktails-1212.vercel.app/api";
         const API_GUESTS_URL = `${API_BASE}/guests`;
         const API_SUBMIT_URL = `${API_BASE}/submit`;
-        const MAX_CAPACITY = 30;
+        const MAX_CAPACITY = 60;
 
         async function fetchParticipants() {
             try {
@@ -280,7 +280,7 @@
         function renderUI(participants) {
             const grid = document.getElementById('participantGrid');
             const counterText = document.getElementById('spotCounterText');
-            const count = participants.length;
+            const count = participants.length * 2; // 2 people per team
 
             counterText.textContent = `${count} von ${MAX_CAPACITY} Plätzen belegt`;
             grid.innerHTML = '';
