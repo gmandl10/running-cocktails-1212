@@ -19,8 +19,8 @@
     <script>
         (function() {
             const now = new Date();
-            // Month is 0-indexed in JS: 11 = December. Sign-up closes at the start of Dec 10th (deadline: Dec 9th).
-            const cutoffDate = new Date(now.getFullYear(), 11, 10, 0, 0, 0);
+            // Sign-up closes Dec 10th at 12:00 noon German time (CET = UTC+1).
+            const cutoffDate = new Date("2026-12-10T12:00:00+01:00");
             const de = (navigator.language || "").toLowerCase().startsWith("de");
             const page = now < cutoffDate ? "open" : "closed";
             window.location.replace(page + (de ? "-de.html" : ".html"));

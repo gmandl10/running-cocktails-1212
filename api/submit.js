@@ -14,8 +14,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Registration is closed. To reopen it, set REGISTRATION_OPEN=true in Vercel and redeploy.
-  if (process.env.REGISTRATION_OPEN !== 'true') {
+  // Sign-up deadline: Dec 10th, 12:00 noon German time (CET = UTC+1). Checked on the server,
+  // so old open tabs can't register after it.
+  const DEADLINE = Date.parse('2026-12-10T12:00:00+01:00');
+  if (Date.now() >= DEADLINE) {
     return res.status(403).json({ error: 'Registration is closed / Die Anmeldung ist geschlossen.' });
   }
 

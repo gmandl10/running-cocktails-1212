@@ -2,9 +2,8 @@
 <html lang="de" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <!-- Registration closed: send anyone with the old link to the closed page -->
-    <meta http-equiv="refresh" content="0; url=closed-de.html">
-    <script>window.location.replace("closed-de.html");</script>
+    <!-- After the sign-up deadline (Dec 10, 12:00 German time) send visitors to the closed page -->
+    <script>if (Date.now() >= Date.parse("2026-12-10T12:00:00+01:00")) window.location.replace("closed-de.html");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Running Cocktails | 12. Dezember</title>
 
@@ -179,7 +178,7 @@
                 <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cardDark border border-cardBorder text-[11px] sm:text-xs text-subtleText">
                         <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-                        <span>Anmeldeschluss: 8. Dezember</span>
+                        <span>Anmeldeschluss: 10. Dezember, 12:00 Uhr</span>
                     </div>
                     <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs text-subtleText bg-cardDark border border-cardBorder px-3.5 py-1.5 rounded-full">
                         <span id="spotCounterText" class="text-accent font-medium">Plätze werden geladen ...</span>
@@ -259,7 +258,7 @@
 
     <footer class="relative z-10 py-8 text-center text-[11px] sm:text-xs text-subtleText border-t border-cardBorder mt-12 sm:mt-20">
         <p class="font-serif italic text-accent mb-1">Running Cocktails</p>
-        <p>Prager Straße 121 • Anmeldeschluss: 8. Dezember</p>
+        <p>Prager Straße 121 • Anmeldeschluss: 10. Dezember, 12:00 Uhr</p>
     </footer>
 
     <script>
