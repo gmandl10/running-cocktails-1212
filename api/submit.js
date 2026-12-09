@@ -14,6 +14,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Registration is closed. To reopen it, set REGISTRATION_OPEN=true in Vercel and redeploy.
+  if (process.env.REGISTRATION_OPEN !== 'true') {
+    return res.status(403).json({ error: 'Registration is closed / Die Anmeldung ist geschlossen.' });
+  }
+
   try {
     // Trim and length-limit every field so the sheet can't be filled with junk
     const clean = (v, max = 100) => String(v ?? '').trim().slice(0, max);
