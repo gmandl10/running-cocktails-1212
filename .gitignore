@@ -7,3 +7,4 @@ constraints.json
 routes_cache.json
 plan_map*.html
 venue_matrix.json
+invitation_links.csv

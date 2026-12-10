@@ -1,5 +1,9 @@
+import crypto from 'node:crypto';
 import { getRows } from './_sheets.js';
 
+// Two ways in:
+//   ?code=K7QM2XRP  personal secret code from the invitation link -> full invitation incl. secret mission
+//   ?phone=...      phone number -> invitation WITHOUT the secret mission (anyone may know a friend's number)
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -13,9 +17,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { phone } = req.query;
-  if (!phone) {
-    return res.status(400).json({ error: 'Phone parameter is required' });
+  const { phone, code } = req.query;
+  if (!phone && !code) {
+    return res.status(400).json({ error: 'Phone or code parameter is required' });
   }
 
   // Compare phone numbers by digits only, so "+49 123 456789" matches "0123 456789"
@@ -26,18 +30,29 @@ export default async function handler(req, res) {
     return x === y || (x.length >= 9 && y.length >= 9 && x.slice(-9) === y.slice(-9));
   };
 
+  // Codes are compared case-insensitively, ignoring spaces/dashes, in constant time
+  const cleanCode = (v) => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const sameCode = (a, b) => {
+    const x = Buffer.from(cleanCode(a)), y = Buffer.from(cleanCode(b));
+    return x.length >= 8 && x.length === y.length && crypto.timingSafeEqual(x, y);
+  };
+
   try {
     // Invitations live in their own tab: one row per person, filled from the assignment plan
     const allRows = await getRows(process.env.GOOGLE_INVITATIONS_TAB || 'invitations');
-    const rows = allRows.filter((r) => samePhone(r.phone, phone));
-    if (rows.length === 0) {
-      return res.status(404).json({ error: 'No registration found for this phone number.' });
+
+    const withCode = Boolean(code);
+    const p = withCode
+      ? allRows.find((r) => sameCode(r.code, code))
+      : allRows.find((r) => samePhone(r.phone, phone));
+    if (!p) {
+      return res.status(404).json({
+        error: withCode ? 'This invitation link is not valid.' : 'No registration found for this phone number.'
+      });
     }
 
-    const p = rows[0];
-
-    // Cache per phone number on Vercel's CDN for 60s so repeated reloads don't hit Google Sheets
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    // Responses with the secret mission are never cached anywhere; phone lookups may sit on the CDN for 60s
+    res.setHeader('Cache-Control', withCode ? 'private, no-store' : 'public, s-maxage=60, stale-while-revalidate=300');
 
     // Return only the fields needed for this participant's invitation
     return res.status(200).json({
@@ -48,7 +63,8 @@ export default async function handler(req, res) {
       mainLocation: p.mainLocation || '',
       mainExtra: p.mainExtra || '',
       hosting: p.hosting || '',
-      secretMission: p.secretMission || ''
+      secretMission: withCode ? (p.secretMission || '') : '',
+      missionLocked: !withCode
     });
   } catch (err) {
     console.error(err);

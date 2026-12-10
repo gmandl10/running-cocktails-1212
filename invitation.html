@@ -285,7 +285,8 @@
     <script>
         const API_INVITATION_URL = "https://running-cocktails-1212.vercel.app/api/invitation";
 
-        async function loadInvitation(email) {
+        // kind = 'phone' (invitation without secret mission) or 'code' (personal link, full invitation)
+        async function loadInvitation(email, kind = 'phone') {
             const lookupBtn = document.getElementById('lookupBtn');
             const lookupError = document.getElementById('lookupError');
             
@@ -294,7 +295,7 @@
             lookupError.classList.add('hidden');
 
             try {
-                const response = await fetch(`${API_INVITATION_URL}?phone=${encodeURIComponent(email)}`);
+                const response = await fetch(`${API_INVITATION_URL}?${kind}=${encodeURIComponent(email)}`);
                 const data = await response.json();
 
                 if (!response.ok) {
@@ -331,8 +332,11 @@
                 courseInstruction = "You get the honour of kicking off the night. Please have your signature drink ready for when your guests arrive at 19:30 (pre-batching your cocktail in a jug saves a lot of shaking!). I'll need your help to keep everyone on schedule: start sending people on their way at around 20:25 so they reach Round 2 on time.";
             }
 
-            const generalInstruction = "Each host serves one signature cocktail and an alcohol-free version of it, plus a small snack. Some people chose mocktails when they signed up, so please always have a non-alcoholic option ready.\nPace yourselves: it's two rounds and a party, not a race ;)\nDress code: festive. Ugly Christmas sweaters are very welcome.\n\nIf you need help getting the conversation going, We're Not Really Strangers is still a great icebreaker: https://munjoonteo.github.io/wnrs/\n\nIf anything is unclear, feel free to shoot me a text :)";
-            const secretMission = (data.secretMission || '').trim();
+            const generalInstruction = "If you need help getting the conversation going, We're Not Really Strangers is still a great icebreaker: https://munjoonteo.github.io/wnrs/\n\nIf anything is unclear, feel free to shoot me a text :)";
+            // The mission only comes with the personal link; until it's filled in on the sheet, say when it's coming
+            const secretMission = data.missionLocked
+                ? "Your secret mission is only shown through the personal invitation link I sent you. Open that link to see it."
+                : (data.secretMission || '').trim() || "Your secret mission will be revealed on Friday or Saturday. Check back here then!";
 
             // Determine hosting vs guest status for Starter and Main
             const role = (data.assignedRole || '').toLowerCase();
@@ -467,6 +471,11 @@
         // Auto-load if ?email=... is present in the URL
         window.onload = function() {
             const params = new URLSearchParams(window.location.search);
+            const codeParam = params.get('code');
+            if (codeParam) {
+                loadInvitation(codeParam, 'code');
+                return;
+            }
             const emailParam = params.get('phone');
             if (emailParam) {
                 document.getElementById('emailInput').value = emailParam;
