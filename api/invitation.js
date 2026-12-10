@@ -27,7 +27,8 @@ export default async function handler(req, res) {
   };
 
   try {
-    const allRows = await getRows();
+    // Invitations live in their own tab: one row per person, filled from the assignment plan
+    const allRows = await getRows(process.env.GOOGLE_INVITATIONS_TAB || 'invitations');
     const rows = allRows.filter((r) => samePhone(r.phone, phone));
     if (rows.length === 0) {
       return res.status(404).json({ error: 'No registration found for this phone number.' });

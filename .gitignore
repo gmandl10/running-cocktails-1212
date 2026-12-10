@@ -1,1 +1,9 @@
 boreal-analyzer-516215-a1-5e9530225b3f.json
+
+# participant data (phone numbers, addresses)
+*.csv
+geo_cache.json
+constraints.json
+routes_cache.json
+plan_map*.html
+venue_matrix.json

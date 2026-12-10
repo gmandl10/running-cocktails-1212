@@ -58,8 +58,9 @@ async function sheetsRequest(path, options = {}) {
 }
 
 // Returns every data row as an object keyed by the header row (same shape SheetDB returned).
-export async function getRows() {
-  const { tab } = config();
+// Reads the sign-up tab unless another tab name is given.
+export async function getRows(tabName) {
+  const tab = tabName || config().tab;
   const data = await sheetsRequest(encodeURIComponent(tab));
   const [headers = [], ...rows] = data.values || [];
   return rows.map((row) =>
