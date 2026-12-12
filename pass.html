@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <title>Running Cocktails | Guest Pass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        html, body { margin: 0; min-height: 100%; background: #0e0c10; color: #f3efea; font-family: Inter, system-ui, sans-serif; }
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; box-sizing: border-box; }
+        .card { background: #17141a; border: 1px solid #2a2530; border-radius: 20px; padding: 32px 28px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
+        .brand { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: #e0a370; font-size: 15px; margin: 0 0 20px; }
+        .mark { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; border: 1px solid rgba(224,163,112,0.4); background: rgba(224,163,112,0.1); color: #e0a370; font-size: 26px; line-height: 56px; }
+        h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 26px; margin: 0 0 8px; }
+        p { color: #a39aa6; font-size: 14px; line-height: 1.5; margin: 0; }
+        .de { margin-top: 10px; font-size: 13px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <p class="brand">running cocktails</p>
+        <div class="mark" id="mark">…</div>
+        <h1 id="title">Checking guest pass…</h1>
+        <p id="en"></p>
+        <p id="de" class="de"></p>
+    </div>
+    <script>
+        // Opened by scanning the QR code on an invitation with a normal camera app. Such scans never
+        // count (only Team Red's in-page scanner does); this page just plays along with the guest pass story.
+        const API_SCAN_URL = "https://running-cocktails-1212.vercel.app/api/scan";
+
+        function show(mark, title, en, de) {
+            document.getElementById('mark').textContent = mark;
+            document.getElementById('title').textContent = title;
+            document.getElementById('en').textContent = en;
+            document.getElementById('de').textContent = de;
+        }
+
+        (async function () {
+            const t = new URLSearchParams(location.search).get('t') || '';
+            try {
+                const response = await fetch(API_SCAN_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ t })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'This guest pass is not valid.');
+                const name = data.firstName || 'Guest';
+                if (data.expired) {
+                    show('☾', `${name}'s guest pass`, "It's past midnight: this guest pass has expired.", 'Es ist nach Mitternacht: Dieser Gästepass ist abgelaufen.');
+                } else {
+                    show('✓', `${name} is checked in`, 'Guest pass scanned. Cheers! 🍸', 'Gästepass gescannt. Prost! 🍸');
+                }
+            } catch (err) {
+                show('!', 'Guest pass', err.message, 'Dieser Gästepass konnte nicht geprüft werden.');
+            }
+        })();
+    </script>
+</body>
+</html>

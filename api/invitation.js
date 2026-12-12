@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { phone, code } = req.query;
+  const { phone, code, lang } = req.query;
   if (!phone && !code) {
     return res.status(400).json({ error: 'Phone or code parameter is required' });
   }
@@ -63,8 +63,12 @@ export default async function handler(req, res) {
       mainLocation: p.mainLocation || '',
       mainExtra: p.mainExtra || '',
       hosting: p.hosting || '',
-      secretMission: withCode ? (p.secretMission || '') : '',
-      missionLocked: !withCode
+      secretMission: withCode ? ((lang === 'de' && p.secretMissionDe) || p.secretMission || '') : '',
+      missionLocked: !withCode,
+      // What the QR code on the invitation holds; only with the personal link, so nobody can pull up a friend's QR by phone number
+      scanId: withCode ? (p.scanId || '') : '',
+      // Team Red gets the guest pass scanner in their mission card; nobody else is told it exists
+      canScan: withCode && p.team === 'red'
     });
   } catch (err) {
     console.error(err);

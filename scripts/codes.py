@@ -58,7 +58,7 @@ def main():
     for r in rows:
         en = f"{base}invitation.html?code={r['code']}"
         de = f"{base}invitation-de.html?code={r['code']}"
-        msg = (f"Hi {r['firstName']}! Here's your personal Running Cocktails invitation 🍸\n{en}\n"
+        msg = (f"Here's your personal Running Cocktails invitation 🍸\n{en}\n"
                f"(Deutsch: {de})\n"
                "Please don't share the link: your secret mission is in there 🤫")
         num = whatsapp_number(r["phone"])

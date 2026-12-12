@@ -69,11 +69,19 @@ export async function getRows(tabName) {
 }
 
 // Appends one row, placing each value under the column whose header matches its key.
-export async function appendRow(record) {
-  const { tab } = config();
+// Writes to the sign-up tab unless another tab name is given. An empty tab gets the record's keys as its header row.
+export async function appendRow(record, tabName) {
+  const tab = tabName || config().tab;
   const headerData = await sheetsRequest(encodeURIComponent(`${tab}!1:1`));
-  const headers = (headerData.values && headerData.values[0]) || [];
-  if (headers.length === 0) throw new Error('Sheet has no header row');
+  let headers = (headerData.values && headerData.values[0]) || [];
+  if (headers.length === 0) {
+    if (!tabName) throw new Error('Sheet has no header row');
+    headers = Object.keys(record);
+    await sheetsRequest(
+      `${encodeURIComponent(`${tab}!A1`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+      { method: 'POST', body: JSON.stringify({ values: [headers] }) }
+    );
+  }
 
   const row = headers.map((h) => (record[h] ?? '').toString());
   // RAW = values are stored as plain text, never evaluated as formulas

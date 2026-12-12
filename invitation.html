@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <style>
         html, body {
@@ -270,6 +271,14 @@
                     Tap to reveal
                 </button>
                 <div id="secret-mission" class="hidden text-subtleText text-sm leading-relaxed space-y-2"></div>
+                <div id="secret-scanner" class="hidden"></div>
+            </div>
+
+            <!-- Guest pass QR code (only with the personal link). Same text for everyone, whatever their team. -->
+            <div id="pass-card" class="hidden bar-card p-6 sm:p-8 rounded-2xl space-y-4 text-center">
+                <h3 class="font-serif text-lg sm:text-xl text-creamText">Guest Pass 🎟️</h3>
+                <div id="pass-qr" class="mx-auto w-48 h-48 sm:w-56 sm:h-56 bg-white rounded-xl p-2 [&>svg]:w-full [&>svg]:h-full"></div>
+                <p class="text-subtleText text-sm leading-relaxed">Keep this handy tonight. If someone asks to scan it, go ahead: it's how we see who made it through all the rounds.</p>
             </div>
         </section>
 
@@ -286,7 +295,9 @@
         const API_INVITATION_URL = "https://running-cocktails-1212.vercel.app/api/invitation";
 
         // kind = 'phone' (invitation without secret mission) or 'code' (personal link, full invitation)
+        let myCode = '';  // personal invitation code, when opened through the personal link
         async function loadInvitation(email, kind = 'phone') {
+            if (kind === 'code') myCode = email;
             const lookupBtn = document.getElementById('lookupBtn');
             const lookupError = document.getElementById('lookupError');
             
@@ -416,6 +427,8 @@
             renderInstructions(document.getElementById('general-instructions'), generalInstruction);
             renderInstructions(document.getElementById('course-instructions'), courseInstruction);
             renderInstructions(document.getElementById('secret-mission'), secretMission);
+            renderPass(data.scanId);
+            if (data.canScan) loadScanner();
 
             // Switch view from lookup form to invitation
             document.getElementById('lookupSection').classList.add('hidden');
@@ -430,10 +443,28 @@
                 loadInvitation(email);
             }
         }
+        // QR code that opens pass.html; scanning it is logged for the secret mission
+        function renderPass(scanId) {
+            if (!scanId || typeof qrcode !== 'function') return;
+            const url = new URL(`pass.html?t=${encodeURIComponent(scanId)}`, location.href).href;
+            const qr = qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            document.getElementById('pass-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+            document.getElementById('pass-card').classList.remove('hidden');
+        }
+        // Team Red only: load the guest pass scanner into the secret mission card
+        function loadScanner() {
+            const s = document.createElement('script');
+            s.src = 'scanner.js';
+            s.onload = () => window.setupScanner(document.getElementById('secret-scanner'), myCode);
+            document.body.appendChild(s);
+        }
         function toggleSecret() {
             const box = document.getElementById('secret-mission');
             const btn = document.getElementById('secret-toggle');
             const isHidden = box.classList.toggle('hidden');
+            document.getElementById('secret-scanner').classList.toggle('hidden', isHidden);
             btn.textContent = isHidden ? 'Tap to reveal' : 'Hide';
         }
 
